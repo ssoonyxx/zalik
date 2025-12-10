@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практичне завдання №3 (Bootstrap 4)</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        /* Стилі для загальних вимог */
+        body {
+            background-color: lightgray; /* Фон контейнера аналогічно макету */
+        }
+
+        .row {
+            min-height: 100vh; /* Заповнює весь вільний простір екрану */
+            margin: 0; /* Прибираємо стандартні відступи Bootstrap row */
+        }
+        
+        .block-col {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3em;
+            color: white;
+            text-align: center;
+            border: 1px solid lightgray; /* Рамка 1px сірого/світло-сірого кольору */
+            min-height: 200px; /* Для наочності */
+        }
+
+        #block-1 { background-color: #3f68a8; }
+        #block-2 { background-color: #f7ce44; }
+        #block-3 { background-color: #c93a46; }
+
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <div id="block-1" class="col-12 col-sm-6 block-col">#1</div>
+            <div id="block-2" class="col-12 col-sm-3 block-col">#2</div>
+            <div id="block-3" class="col-12 col-sm-3 block-col">#3</div>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

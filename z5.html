@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практичне завдання №5 (CSS Grid)</title>
+    <style>
+        /* Стилі для основного контейнера та загальні вимоги */
+        .main-container {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr); /* Сітка на 12 колонок */
+            min-height: 100vh; /* Заповнює весь вільний простір екрану [cite: 21] */
+            border: 1px solid lightgray; /* Рамка 1px сірого/світло-сірого кольору [cite: 23] */
+        }
+
+        .block {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3em;
+            text-align: center;
+            border: 1px solid lightgray;
+            box-sizing: border-box;
+            min-height: 200px;
+        }
+
+        #block-1 { background-color: #3f68a8; } /* Колір блоків відповідно до зразку [cite: 22] */
+        #block-2 { background-color: #f7ce44; }
+        #block-3 { background-color: #c93a46; }
+
+        /* За замовчуванням: Мобільна версія (xs: <= 767.98px)  */
+        #block-1, #block-2, #block-3 {
+            grid-column: span 12; /* Кожен блок на 12 колонок */
+        }
+        
+        /* Стилі для ПК версії (lg: >= 1200px)  */
+        @media (min-width: 1200px) {
+            #block-1 {
+                grid-column: span 6; /* 6 колонок */
+            }
+            #block-2 {
+                grid-column: span 3; /* 3 колонки */
+            }
+            #block-3 {
+                grid-column: span 3; /* 3 колонки */
+            }
+        }
+        
+        /* Власне правило @media: зафарбовування елементів  */
+        /* Екрани < 768px */
+        @media (max-width: 767.98px) {
+            .main-container { background-color: #f0f0f0; } /* Світлий фон */
+            .block { color: #333; } /* Темний текст */
+        }
+
+        /* Екрани ≥ 768px */
+        @media (min-width: 768px) {
+            .main-container { background-color: #ccc; } /* Світло-сірий фон */
+            .block { color: white; } /* Білий текст */
+        }
+
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div id="block-1" class="block">#1</div>
+        <div id="block-2" class="block">#2</div>
+        <div id="block-3" class="block">#3</div>
+    </div>
+</body>
+</html>

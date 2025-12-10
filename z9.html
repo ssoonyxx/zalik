@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практичне завдання №9 (Flexbox: Планшет vs ПК)</title>
+    <style>
+        /* Стилі для основного контейнера та загальні вимоги */
+        #main-container {
+            display: flex;
+            flex-wrap: wrap; /* Дозволяє переносити елементи на новий рядок */
+            min-height: 100vh; /* Заповнює весь вільний простір екрану [cite: 51] */
+            border: 1px solid lightgray; 
+            background-color: lightgray; 
+        }
+
+        .block {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3em;
+            color: white;
+            text-align: center;
+            border: 1px solid lightgray; /* Рамка 1px сірого/світло-сірого кольору [cite: 53] */
+            box-sizing: border-box; 
+            min-height: 200px;
+        }
+
+        #block-1 { background-color: #3f68a8; } /* Колір блоків відповідно до зразку [cite: 52] */
+        #block-2 { background-color: #f7ce44; }
+        #block-3 { background-color: #c93a46; }
+
+        /* За замовчуванням (xs: < 768px): 12-12-12 (вертикально) */
+        #block-1, #block-2, #block-3 {
+            flex-basis: 100%; 
+        }
+
+        /* Планшетна версія (sm: 768px – 991.98px)  */
+        @media (min-width: 768px) and (max-width: 991.98px) {
+            #block-1 {
+                flex-basis: 100%; /* 12 колонок */
+            }
+            #block-2, #block-3 {
+                flex-basis: 50%; /* По 6 колонок (50% ширини) */
+            }
+        }
+
+        /* ПК версія (>= 992px, відповідає макету 992px–1199.98px)  */
+        @media (min-width: 992px) {
+            #block-1 {
+                flex-basis: calc(8 / 12 * 100%); /* 8 колонок */
+            }
+            #block-2 {
+                flex-basis: calc(4 / 12 * 100%); /* 4 колонки */
+            }
+            /* #3 переходить на новий рядок, оскільки сума #1 та #2 вже 12 */
+            #block-3 {
+                flex-basis: 100%; /* 12 колонок */
+                order: 3; /* Забезпечуємо, що #3 знаходиться внизу */
+            }
+            #block-1 { order: 1; }
+            #block-2 { order: 2; }
+        }
+
+    </style>
+</head>
+<body>
+    <div id="main-container">
+        <div id="block-1" class="block">#1</div>
+        <div id="block-2" class="block">#2</div>
+        <div id="block-3" class="block">#3</div>
+    </div>
+</body>
+</html>

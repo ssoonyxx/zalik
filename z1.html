@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Практичне завдання №1 (Flexbox)</title>
+    <style>
+        /* Стилі для основного контейнера та загальні вимоги */
+        .main-container {
+            display: flex;
+            flex-wrap: wrap; /* Дозволяє переносити елементи на новий рядок */
+            min-height: 100vh; /* Заповнює всю висоту вільного простору */
+            border: 1px solid lightgray;
+        }
+
+        .block {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3em;
+            color: white;
+            text-align: center;
+            border: 1px solid lightgray; /* Рамка 1px сірого/світло-сірого кольору */
+            box-sizing: border-box; /* Включає рамку та padding у загальну ширину/висоту */
+            flex-grow: 1; /* Блоки мають повністю заповнювати весь вільний простір */
+            min-height: 200px; /* Для наочності, якщо вмісту мало */
+        }
+
+        #block-1 { background-color: #3f68a8; } /* Синій/блакитний */
+        #block-2 { background-color: #f7ce44; } /* Жовтий */
+        #block-3 { background-color: #c93a46; } /* Червоний */
+
+        /* За замовчуванням: Мобільна версія (Крохотные экраны xs: <= 767.98px) */
+        .block {
+            flex-basis: 100%; /* Кожен блок на 12 колонок (100% ширини) */
+            height: 33.33vh; /* Розподіл висоти на 3 рівні частини */
+        }
+
+        /* Стилі для ПК версії (Маленькие экраны sm: 768px – 991.98px) */
+        @media (min-width: 768px) and (max-width: 991.98px) {
+            #block-1 {
+                flex-basis: 100%; /* Блок #1 на 12 колонок (100% ширини) */
+                height: 33.33vh;
+            }
+            #block-2, #block-3 {
+                flex-basis: 50%; /* Блоки #2 та #3 по 6 колонок (50% ширини) */
+                height: 33.33vh;
+            }
+        }
+        
+        /* Додаткові стилі для ПК версії (Large screens lg: >= 992px) */
+        @media (min-width: 992px) {
+             #block-1 {
+                flex-basis: 100%; 
+                height: 33.33vh;
+            }
+            #block-2, #block-3 {
+                flex-basis: 50%;
+                height: 33.33vh;
+            }
+        }
+
+        /* Власне правило @media: зафарбовування елементів */
+        /* Екрани < 1200px */
+        @media (max-width: 1199.98px) {
+            .main-container { background-color: #e0e0e0; } /* Світло-сірий фон для контейнера */
+            .block { color: black; } /* Чорний текст */
+        }
+
+        /* Екрани ≥ 1200px */
+        @media (min-width: 1200px) {
+            .main-container { background-color: gray; } /* Сірий фон для контейнера */
+            .block { color: white; } /* Білий текст */
+        }
+
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div id="block-1" class="block">#1</div>
+        <div id="block-2" class="block">#2</div>
+        <div id="block-3" class="block">#3</div>
+    </div>
+</body>
+</html>
